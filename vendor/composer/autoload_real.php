@@ -22,6 +22,8 @@ class ComposerAutoloaderInita6278a0cc9abeb149a89a983e78ab68f
             return self::$loader;
         }
 
+        require __DIR__ . '/platform_check.php';
+
         spl_autoload_register(array('ComposerAutoloaderInita6278a0cc9abeb149a89a983e78ab68f', 'loadClassLoader'), true, true);
         self::$loader = $loader = new \Composer\Autoload\ClassLoader(\dirname(__DIR__));
         spl_autoload_unregister(array('ComposerAutoloaderInita6278a0cc9abeb149a89a983e78ab68f', 'loadClassLoader'));
@@ -30,6 +32,18 @@ class ComposerAutoloaderInita6278a0cc9abeb149a89a983e78ab68f
         call_user_func(\Composer\Autoload\ComposerStaticInita6278a0cc9abeb149a89a983e78ab68f::getInitializer($loader));
 
         $loader->register(true);
+
+        $filesToLoad = \Composer\Autoload\ComposerStaticInita6278a0cc9abeb149a89a983e78ab68f::$files;
+        $requireFile = \Closure::bind(static function ($fileIdentifier, $file) {
+            if (empty($GLOBALS['__composer_autoload_files'][$fileIdentifier])) {
+                $GLOBALS['__composer_autoload_files'][$fileIdentifier] = true;
+
+                require $file;
+            }
+        }, null, null);
+        foreach ($filesToLoad as $fileIdentifier => $file) {
+            $requireFile($fileIdentifier, $file);
+        }
 
         return $loader;
     }

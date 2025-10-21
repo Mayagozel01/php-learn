@@ -2,7 +2,8 @@
     "name": "m.jumakuliyeva/weather-app",
     "description": "first php application",
     "require": {
-        "lib-openssl": "^3.0"
+        "lib-openssl": "^3.0",
+        "guzzlehttp/guzzle": "^7.10"
     },
     "autoload": {
         "psr-4": {
