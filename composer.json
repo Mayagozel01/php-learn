@@ -1,0 +1,18 @@
+{
+    "name": "m.jumakuliyeva/weather-app",
+    "description": "first php application",
+    "require": {
+        "lib-openssl": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MJumakuliyeva\\WeatherApp\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Mayagozel01",
+            "email": "mayagozeljumakulyyewa55@gmail.com"
+        }
+    ]
+}
